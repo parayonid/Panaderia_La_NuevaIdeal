@@ -42,7 +42,7 @@ const fecha = valor =>
   valor ? new Date(valor).toLocaleString("es-MX") : "Sin fecha";
 
 let usuarioActual = null;
-let modoDemo = false;
+let recargasDemo = false;
 let pedidos = [];
 
 // ======================================================
@@ -340,7 +340,7 @@ async function cargarMonedero() {
 }
 
 async function recargarDemo() {
-  if (!modoDemo) return;
+  if (!recargasDemo) return;
 
   const monto = Number($("recarga-monto").value);
 
@@ -563,10 +563,11 @@ onAuthStateChanged(auth, async usuario => {
 
   try {
     const configuracion = await api("/etapa4/config");
-    modoDemo = Boolean(configuracion.modo_demo);
+    recargasDemo = Boolean(configuracion.recargas_demo);
 
-    $("contenedor-recarga-demo").hidden = !modoDemo;
+    $("contenedor-recarga-demo").hidden = !recargasDemo;
   } catch (error) {
+    recargasDemo = false;
     $("contenedor-recarga-demo").hidden = true;
     console.warn(
       "No se pudo cargar la configuración de Etapa 4:",

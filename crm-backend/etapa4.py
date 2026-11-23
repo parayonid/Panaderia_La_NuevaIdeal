@@ -2,7 +2,7 @@
 
 Este módulo se importa desde main.py y reutiliza su Firebase Admin SDK inicializado.
 NO procesa tarjetas reales ni emite CFDI. ETAPA4_DEMO_MODE=true habilita recargas
-simuladas y pagos simulados solo en un entorno escolar aislado.
+ficticias para clientes y pagos simulados autorizados, en un entorno escolar.
 """
 import os
 from datetime import datetime, timezone
@@ -186,7 +186,12 @@ def construir_router_etapa4(db, permitir_roles):
 
     @router.get('/etapa4/config')
     def configuracion(usuario=Depends(sesion)):
-        return {'modo_demo': demo_autorizado(usuario['uid']), 'pagos_reales': False, 'cfdi_real': False}
+        return {
+            'modo_demo': demo_autorizado(usuario['uid']),
+            'recargas_demo': modo_demo() and usuario.get('rol_verificado') == 'cliente',
+            'pagos_reales': False,
+            'cfdi_real': False,
+        }
 
     @router.post('/checkout/cotizar')
     def cotizar(payload: Cotizacion, usuario=Depends(sesion)):
@@ -382,7 +387,9 @@ def construir_router_etapa4(db, permitir_roles):
 
     @router.post('/monedero/recarga-simulada')
     def recarga_demo(payload: RecargaDemo, usuario=Depends(sesion)):
-        if not demo_autorizado(usuario['uid']):
+        if not modo_demo():
+            raise HTTPException(403, 'Las recargas ficticias están deshabilitadas')
+        if usuario.get('rol_verificado') != 'cliente':
             raise HTTPException(403, 'Recarga ficticia deshabilitada para esta cuenta')
         uid = usuario['uid']
         saldo_ref = db.collection('monederos').document(uid)
