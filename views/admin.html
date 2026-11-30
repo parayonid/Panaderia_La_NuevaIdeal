@@ -45,7 +45,7 @@
         .erp-table tbody tr:last-child td { border-bottom:0; }
         .erp-status { display:inline-block; border-radius:7px; background:#dff7ec; color:#046347; padding:5px 9px; font-weight:650; font-size:.78rem; }
         .erp-stepper { display:flex; margin-bottom:22px; gap:10px; }
-        .erp-step { flex:1; padding:11px 8px; border-bottom:3px solid #e4e9ef; color:#8893a3; font-weight:650; font-size:.88rem; text-align:center; }
+        .erp-step { flex:1; padding:11px 8px; border-bottom:3px solid #e4e9ef; color:#596579; font-weight:650; font-size:.88rem; text-align:center; }
         .erp-step.active { border-color:#155eef; color:#155eef; }
         .erp-step.done { border-color:#07916f; color:#07916f; }
         .erp-step-content[hidden],.erp-view[hidden] { display:none!important; }
@@ -62,7 +62,7 @@
         .erp-checklist .ok { color:#067c5b; }
         .erp-checklist .pending { color:#7a8799; }
         .erp-maturity { display:flex; justify-content:space-between; gap:8px; margin:16px 0 20px; }
-        .erp-maturity span { flex:1; font-size:.78rem; text-align:center; padding:9px 4px; border-top:3px solid #dce3ed; color:#8c97a6; }
+        .erp-maturity span { flex:1; font-size:.78rem; text-align:center; padding:9px 4px; border-top:3px solid #dce3ed; color:#596579; }
         .erp-maturity .active { color:#078667; border-color:#078667; font-weight:800; }
         .erp-role { border-top:4px solid #155eef; }
         .erp-role ul { padding-left:21px; line-height:1.9; }
@@ -100,7 +100,7 @@
         .admin-redesign .admin-brand-logo { width:42px; height:42px; flex-shrink:0; border-radius:12px; background:#fbf4ec; display:grid; place-items:center; }
         .admin-redesign .admin-brand-logo img { display:block; width:34px; height:34px; object-fit:contain; }
         .admin-redesign .admin-brand strong { display:block; font-size:15px; line-height:1.25; font-weight:800; letter-spacing:-.025em; }
-        .admin-redesign .admin-brand small { display:block; font-size:11px; margin-top:3px; color:#9296a0; font-weight:600; }
+        .admin-redesign .admin-brand small { display:block; font-size:11px; margin-top:3px; color:#626b78; font-weight:600; }
         .admin-redesign .admin-module-tabs { display:flex; align-self:stretch; align-items:center; gap:5px; margin-inline:auto; }
         .admin-redesign .admin-module-tab { display:flex; align-items:center; gap:9px; padding:12px 21px; border-radius:10px; text-decoration:none; color:#697184; font-size:14px; font-weight:800; white-space:nowrap; transition:background .15s,color .15s; border:1px solid transparent; }
         .admin-redesign .admin-module-tab i { font-size:17px; }
@@ -450,7 +450,6 @@ body.dashboard-body.admin-redesign .dashboard-container > section[hidden] {
             <li data-nav-module="erp" data-roles="admin" hidden><a href="#seccion-erp-roles"><i class="bi bi-person-gear"></i> Panel por rol</a></li>
         </ul>
         <div class="sidebar-footer">
-            <a href="etapa4-gestion.html" data-roles="admin"><i class="bi bi-wallet2"></i> Mantenimiento · Etapa 4</a>
             <a href="../index.html"><i class="bi bi-house-door"></i> Volver a la tienda</a>
         </div>
     </aside>
@@ -504,7 +503,7 @@ body.dashboard-body.admin-redesign .dashboard-container > section[hidden] {
                 <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px;">
                     <div style="display: flex; flex-direction: column; gap: 20px;">
                         <div class="detalle-card">
-                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;"><div style="width: 55px; height: 55px; border-radius: 50%; background: #4F231C; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: bold;" id="detalle-inicial">C</div><div><h4 id="detalle-nombre" style="margin: 0; font-size: 1.15rem;">Cargando...</h4><small style="color: #888;" id="detalle-registro">Registrado en API</small></div></div>
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;"><div style="width: 55px; height: 55px; border-radius: 50%; background: #4F231C; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: bold;" id="detalle-inicial">C</div><div><h4 id="detalle-nombre" style="margin: 0; font-size: 1.15rem;">Cargando...</h4><small style="color: #596579;" id="detalle-registro">Registrado en API</small></div></div>
                             <p style="margin-bottom: 15px; font-size: 0.9rem; color: #555;"><i class="bi bi-envelope"></i> <span id="detalle-correo">...</span></p><p style="margin-bottom: 20px; font-size: 0.9rem; color: #555;"><i class="bi bi-telephone"></i> <span id="detalle-telefono">...</span></p>
                         </div>
                         <div class="detalle-card">
@@ -516,7 +515,7 @@ body.dashboard-body.admin-redesign .dashboard-container > section[hidden] {
                     <div style="display: flex; flex-direction: column; gap: 20px;">
                         <div class="detalle-card">
                             <h4 style="margin-top: 0; margin-bottom: 15px; font-size: 1.05rem; color: #333;"><i class="bi bi-bag-check"></i> Historial de Pedidos</h4>
-                            <table class="crm-table" style="width: 100%; font-size: 0.9rem;"><thead><tr><th>ID PEDIDO</th><th>FECHA</th><th>ESTADO</th><th>TOTAL</th></tr></thead><tbody id="detalle-pedidos-body"><tr><td colspan="4" style="text-align: center; color: #888; padding: 15px;">No hay pedidos registrados.</td></tr></tbody></table>
+                            <table class="crm-table" style="width: 100%; font-size: 0.9rem;"><thead><tr><th>ID PEDIDO</th><th>FECHA</th><th>ESTADO</th><th>TOTAL</th></tr></thead><tbody id="detalle-pedidos-body"><tr><td colspan="4" style="text-align: center; color: #596579; padding: 15px;">No hay pedidos registrados.</td></tr></tbody></table>
                         </div>
                         <div class="detalle-card">
                             <h4 style="margin-top: 0; margin-bottom: 15px; font-size: 1.05rem; color: #333;"><i class="bi bi-journal-text"></i> Interacciones y Notas</h4>
@@ -681,12 +680,12 @@ body.dashboard-body.admin-redesign .dashboard-container > section[hidden] {
                             <div class="detalle-card" style="flex: 1; border-top: 5px solid #16a085; text-align: center;">
                                 <h4 style="color:#16a085; margin:0; font-size:0.9rem; text-transform:uppercase;">PUSH</h4>
                                 <p id="log-kpi-push" style="font-size: 2.5rem; font-weight: bold; margin: 10px 0; color:#333;">0</p>
-                                <small style="color:#888;">productos asignados</small>
+                                <small style="color:#596579;">productos asignados</small>
                             </div>
                             <div class="detalle-card" style="flex: 1; border-top: 5px solid #0d6efd; text-align: center;">
                                 <h4 style="color:#0d6efd; margin:0; font-size:0.9rem; text-transform:uppercase;">PULL</h4>
                                 <p id="log-kpi-pull" style="font-size: 2.5rem; font-weight: bold; margin: 10px 0; color:#333;">0</p>
-                                <small style="color:#888;">productos asignados</small>
+                                <small style="color:#596579;">productos asignados</small>
                             </div>
                         </div>
 
@@ -807,7 +806,7 @@ body.dashboard-body.admin-redesign .dashboard-container > section[hidden] {
 
             <section id="seccion-erp-roles" class="crud-section seccion-oculta" data-roles="admin">
                 <div class="erp-head"><div><h2>Panel por rol</h2><p class="erp-subtitle">Los accesos se obtienen del campo <code>rol</code> de los usuarios en Firestore, no de un selector del navegador.</p></div></div>
-                <div class="erp-grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));"><div class="erp-card erp-role" data-rol-card="admin"><h3><i class="bi bi-person-gear"></i> Administrador</h3><ul><li>Dashboard CRM, clientes y staff</li><li>Productos, inventario y proveedores</li><li>Órdenes de compra SCM</li><li>Órdenes de clientes ERP</li><li>Reportes, nivel ERP y roles</li></ul></div><div class="erp-card erp-role" data-rol-card="ventas"><h3><i class="bi bi-person-badge"></i> Ventas</h3><ul><li>Clientes e interacciones CRM</li><li>Consulta de productos SCM</li><li>Crear y consultar órdenes ERP</li><li>Reportes ERP</li></ul></div><div class="erp-card erp-role" data-rol-card="logistica"><h3><i class="bi bi-box-seam"></i> Logística</h3><ul><li>Productos y proveedores SCM</li><li>Inventario, Kardex y órdenes de compra</li><li>Consulta de órdenes de clientes ERP</li><li>Reportes ERP</li></ul></div><div class="erp-card erp-role" data-rol-card="mantenimiento"><h3><i class="bi bi-wallet2"></i> Mantenimiento</h3><ul><li>Consulta de monederos y movimientos</li><li>Ajustes académicos auditados</li><li>Promociones e impuestos</li><li>Tickets de atención</li><li>Sin acceso a CRM, SCM y ERP</li></ul></div></div>
+                <div class="erp-grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));"><div class="erp-card erp-role" data-rol-card="admin"><h3><i class="bi bi-person-gear"></i> Administrador</h3><ul><li>Dashboard CRM, clientes y staff</li><li>Productos, inventario y proveedores</li><li>Órdenes de compra SCM</li><li>Órdenes de clientes ERP</li><li>Reportes, nivel ERP y roles</li></ul></div><div class="erp-card erp-role" data-rol-card="ventas"><h3><i class="bi bi-person-badge"></i> Ventas</h3><ul><li>Clientes e interacciones CRM</li><li>Consulta de productos SCM</li><li>Crear y consultar órdenes ERP</li><li>Reportes ERP</li></ul></div><div class="erp-card erp-role" data-rol-card="logistica"><h3><i class="bi bi-box-seam"></i> Logística</h3><ul><li>Productos y proveedores SCM</li><li>Inventario, Kardex y órdenes de compra</li><li>Consulta de órdenes de clientes ERP</li><li>Reportes ERP</li></ul></div><div class="erp-card erp-role" data-rol-card="mantenimiento"><h3><i class="bi bi-wallet2"></i> Mantenimiento</h3><ul><li>Consulta de monederos y movimientos</li><li>Ajustes académicos auditados</li><li>Promociones e impuestos</li><li>Sin acceso a CRM, SCM y ERP</li></ul></div></div>
             </section>
         </div>
     </main>

@@ -95,7 +95,7 @@ def construir_router_etapa4(db, permitir_roles):
     router = APIRouter(tags=['Etapa 4 - Ecommerce'])
     sesion = permitir_roles('cliente', 'ventas', 'logistica', 'admin')
     admin = permitir_roles('admin')
-    personal = permitir_roles('admin', 'ventas')
+    mantenimiento = permitir_roles('mantenimiento')
     logistica = permitir_roles('admin', 'logistica')
 
     def modo_demo():
@@ -432,13 +432,13 @@ def construir_router_etapa4(db, permitir_roles):
                  'estado': 'Abierto', 'respuesta': '', 'fecha': fecha, 'actualizado_en': fecha})
         return {'id': ref.id, 'estado': 'Abierto'}
 
-    @router.get('/admin/tickets')
-    def tickets_staff(usuario=Depends(personal)):
+    @router.get('/mantenimiento/tickets')
+    def tickets_staff(usuario=Depends(mantenimiento)):
         docs = db.collection('tickets').order_by('fecha', direction=firestore.Query.DESCENDING).limit(100).stream()
         return [{'id': d.id, **(d.to_dict() or {})} for d in docs]
 
-    @router.patch('/admin/tickets/{ticket_id}')
-    def responder_ticket(ticket_id: str, payload: TicketRespuesta, usuario=Depends(personal)):
+    @router.patch('/mantenimiento/tickets/{ticket_id}')
+    def responder_ticket(ticket_id: str, payload: TicketRespuesta, usuario=Depends(mantenimiento)):
         ref = db.collection('tickets').document(ticket_id)
         if not ref.get().exists: raise HTTPException(404, 'Ticket no encontrado')
         ref.update({'estado': payload.estado, 'respuesta': payload.respuesta,

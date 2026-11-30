@@ -136,6 +136,10 @@ document.addEventListener("DOMContentLoaded", () => {
         enlaceAdmin.href = rol === "mantenimiento"
           ? "views/etapa4-gestion.html"
           : "views/admin.html";
+        enlaceAdmin.title = rol === "mantenimiento"
+          ? "Panel de mantenimiento"
+          : "Panel de Administración";
+        enlaceAdmin.setAttribute("aria-label", enlaceAdmin.title);
       }
     } catch (error) {
       console.error(
