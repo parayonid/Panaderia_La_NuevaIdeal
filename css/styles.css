@@ -28,8 +28,6 @@ th, td { color: #FFFFFF; }
 .products { padding: 70px 0; text-align: center; }
 h2, h3 { color: #FFFFFF; }
 h2 { font-size: 40px; margin-bottom: 35px; }
-.products { background-color: #f8f2e8; color: #4F231C; }
-.products h2, .products .product h3, .products .product p { color: #4F231C; }
 .products-content { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 35px; justify-content: center;}
 .product img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
 .product h3 { font-size: 20px; margin-bottom: 10px; }
@@ -94,7 +92,7 @@ hr { width: 100px; border: 2px solid #F35200; margin-left: 0; }
 .modal-content { background-color: #fefefe; margin: 15% auto; padding: 20px; border: 1px solid #888; width: 80%; max-width: 600px; border-radius: 10px; position: relative; }
 .modal-content h3 { color: #2D343C; }
 .modal-content table th, .modal-content table td { color: #333; }
-.close-button { color: #555; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+.close-button { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
 .close-button:hover, .close-button:focus { color: black; }
 .contact-form { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
 .contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: 'Poppins', sans-serif; font-size: 14px; }
@@ -151,10 +149,6 @@ hr { width: 100px; border: 2px solid #F35200; margin-left: 0; }
     max-width: 900px;
     background: #fff;
     color: #333;
-}
-.checkout-content > h2,
-.checkout-left .checkout-section h3 {
-    color: #4F231C;
 }
 .checkout-grid {
     display: grid;
@@ -726,7 +720,7 @@ input[type="file"]::file-selector-button:hover {
     font-size: 16px;
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
-    color: #555;
+    color: #888;
     cursor: pointer;
     transition: 0.3s;
 }
