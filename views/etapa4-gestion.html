@@ -1,11 +1,92 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mantenimiento · La Nueva Ideal</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 <style>
-:root{font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;color:#352b2d;background:#a46749}*{box-sizing:border-box}body{margin:0}header{background:#fff;padding:18px max(22px,5vw);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}h1{font-size:1.5rem;margin:0}h2{color:#4f231c}a{color:#803d28}main{max-width:1150px;margin:28px auto;padding:0 20px 55px}.panel{background:#fff;padding:24px;border-radius:16px;margin:18px 0;box-shadow:0 4px 18px #4423141a}label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea,button{font:inherit}input,select,textarea{padding:10px 12px;border:1px solid #c8cbd1;border-radius:7px;max-width:100%;width:100%}button{background:#4f231c;color:#fff;border:0;border-radius:8px;padding:11px 17px;cursor:pointer;margin:12px 6px 0 0}button:hover{background:#713e30}button:disabled{opacity:.55;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:10px}th,td{text-align:left;padding:11px;border-bottom:1px solid #e9e9e9;vertical-align:top}th{background:#f8f4f2;color:#603c32}small,.muted{color:#5a6570}.notice{padding:12px;background:#fff7ed;border-left:4px solid #e9793c;border-radius:5px;margin:10px 0;white-space:pre-wrap}section[hidden]{display:none!important}.pill{display:inline-block;background:#eee5e0;padding:4px 9px;border-radius:99px}header a{font-weight:700}
-</style></head><body>
-<header><div><h1>La Nueva Ideal · Mantenimiento</h1><small>Monederos, promociones, impuestos y atención al cliente</small></div><a id="volver-admin" href="admin.html">Volver al panel CRM · SCM · ERP</a><a href="../index.html">Ir a la tienda</a></header>
-<main><div id="estado" class="panel" role="status">Comprobando sesión y permisos…</div>
+*{box-sizing:border-box}
+body.maintenance-layout{--ink:#272a35;--muted:#697184;--border:#e7eaf0;--accent:#6a352c;--accent-soft:#f8eee9;display:grid;grid-template-columns:254px minmax(0,1fr);grid-template-rows:76px minmax(0,1fr);min-height:100vh;margin:0;background:#f5f6f9;color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.maintenance-appbar{grid-column:1/-1;grid-row:1;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:18px;height:76px;padding:0 28px;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(33,39,52,.025)}
+.maintenance-brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.maintenance-brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fbf4ec;color:var(--accent);font-size:21px}
+.maintenance-brand strong{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.maintenance-brand small{display:block;margin-top:3px;color:#626b78;font-size:11px;font-weight:600}
+.maintenance-appbar-title{display:flex;align-items:center;gap:9px;color:#4f5665;font-size:13px;font-weight:700}
+.maintenance-appbar-title i{color:#865a4e;font-size:21px}
+.maintenance-sidebar{grid-column:1;grid-row:2;position:sticky;top:76px;display:flex;flex-direction:column;width:254px;height:calc(100vh - 76px);min-height:450px;padding:24px 13px 22px;overflow-y:auto;background:#241f22;color:#f7f6f7;border-right:1px solid #3d3438}
+.maintenance-sidebar-heading{margin:0 8px 20px;padding:0 4px 19px;border-bottom:1px solid rgba(255,255,255,.11)}
+.maintenance-sidebar-heading span{color:#d6ac8c;font-size:10px;font-weight:800;letter-spacing:.15em}
+.maintenance-sidebar-heading h2{margin:8px 0 6px;color:#fff;font-size:18px;line-height:1.3}
+.maintenance-sidebar-heading p{margin:0;color:#c1b8bd;font-size:12px;line-height:1.5}
+.maintenance-nav{display:grid;gap:4px;flex:1}
+.maintenance-nav a,.maintenance-sidebar-footer a{display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid transparent;border-radius:10px;color:#e0d9dd;text-decoration:none;font-size:13px;font-weight:600;transition:background .15s,color .15s}
+.maintenance-nav a i,.maintenance-sidebar-footer a i{width:18px;text-align:center;font-size:16px}
+.maintenance-nav a:hover,.maintenance-sidebar-footer a:hover{background:#362c32;color:#fff}
+.maintenance-nav a[hidden],.maintenance-sidebar-footer a[hidden]{display:none!important}
+.maintenance-nav a.is-current{background:#443036;border-color:#65464e;color:#fff}
+.maintenance-sidebar-footer{display:grid;gap:3px;margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.maintenance-sidebar-footer a{padding:9px;color:#e0d9dd;font-size:12px}
+.maintenance-main{grid-column:2;grid-row:2;min-width:0;padding:32px clamp(20px,3.2vw,46px) 54px}
+.maintenance-page-heading{margin-bottom:25px}
+.maintenance-page-heading p:first-child{margin:0 0 9px;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.15em}
+.maintenance-page-heading h1{margin:0 0 7px;color:#292630;font-size:clamp(24px,2.35vw,32px);letter-spacing:-.03em;line-height:1.2}
+.maintenance-page-heading p:last-child{margin:0;color:#626b78;font-size:13px}
+.panel{margin:0 0 20px;padding:24px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 5px 18px rgba(33,39,52,.035);scroll-margin-top:96px}
+.panel h2{margin:0 0 12px;color:#4f231c;font-size:19px}
+.panel h3{color:#4f231c}
+.panel p{line-height:1.55}
+.muted,small{color:#596579}
+.notice{padding:12px;background:#fff7ed;border-left:4px solid #e9793c;border-radius:7px;margin:10px 0;white-space:pre-wrap;color:#593b2a}
+label{display:block;margin:12px 0 5px;color:#34445d;font-size:.87rem;font-weight:650}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;max-width:100%;padding:10px 12px;border:1px solid #d7dfe8;border-radius:8px;background:#fff;color:#272a35}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(106,53,44,.18);border-color:#9c746c}
+button{margin:12px 6px 0 0;padding:10px 16px;border:0;border-radius:8px;background:#6a352c;color:#fff;font-size:.91rem;font-weight:650;cursor:pointer;transition:background .15s,transform .15s}
+button:hover:not(:disabled){background:#51271f;transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;margin-top:10px;border-collapse:collapse}
+th,td{padding:13px 11px;border-bottom:1px solid #edf0f4;text-align:left;vertical-align:top;color:#293342}
+th{background:#f7f8fa;color:#536174;font-size:.82rem;font-weight:700}
+td select,td textarea{min-width:140px}
+section[hidden]{display:none!important}
+.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#eee5e0;color:#4f231c}
+@media(max-width:940px){body.maintenance-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:68px auto minmax(0,1fr)}.maintenance-appbar{grid-column:1;grid-row:1;height:68px;padding:0 18px}.maintenance-sidebar{grid-column:1;grid-row:2;width:100%;height:auto;min-height:0;position:relative;top:auto;padding:9px 12px;overflow:visible}.maintenance-sidebar-heading,.maintenance-sidebar-footer{display:none}.maintenance-nav{display:flex;gap:4px;overflow-x:auto}.maintenance-nav a{flex:0 0 auto;white-space:nowrap;padding:9px 11px;font-size:12px}.maintenance-main{grid-column:1;grid-row:3;padding:25px 19px 45px}}
+@media(max-width:600px){.maintenance-appbar{padding:0 14px}.maintenance-brand small{display:none}.maintenance-brand strong{font-size:13px}.maintenance-appbar-title{font-size:12px}.maintenance-appbar-title span{display:none}.maintenance-main{padding:22px 14px 36px}.panel{padding:18px}.maintenance-page-heading{margin-bottom:20px}}
+</style>
+</head>
+<body class="maintenance-layout">
+<header class="maintenance-appbar">
+  <a href="../index.html" class="maintenance-brand" aria-label="La Nueva Ideal — ir a la tienda">
+    <span class="maintenance-brand-mark"><i class="bi bi-shop-window"></i></span>
+    <span><strong>La Nueva Ideal</strong><small>Centro de mantenimiento</small></span>
+  </a>
+  <div class="maintenance-appbar-title"><span>Personal autorizado</span><i class="bi bi-person-circle"></i></div>
+</header>
+<aside class="maintenance-sidebar">
+  <div class="maintenance-sidebar-heading">
+    <span>OPERACIONES</span>
+    <h2>Mantenimiento</h2>
+    <p>Atención y configuración de la tienda.</p>
+  </div>
+  <nav class="maintenance-nav" aria-label="Secciones de mantenimiento">
+    <a id="nav-monederos" href="#monederos-seccion" hidden><i class="bi bi-wallet2"></i> Monederos</a>
+    <a id="nav-tickets" href="#tickets-seccion" hidden><i class="bi bi-chat-left-text"></i> Tickets de clientes</a>
+    <a id="nav-pedidos" href="#pedidos-seccion" hidden><i class="bi bi-bag-check"></i> Pedidos</a>
+    <a id="nav-promociones" href="#promociones-seccion" hidden><i class="bi bi-tag"></i> Promociones</a>
+    <a id="nav-impuestos" href="#impuestos-seccion" hidden><i class="bi bi-receipt"></i> Impuestos</a>
+  </nav>
+  <div class="maintenance-sidebar-footer">
+    <a id="volver-admin" href="admin.html"><i class="bi bi-grid-1x2"></i> Volver al panel admin</a>
+    <a href="../index.html"><i class="bi bi-house-door"></i> Ir a la tienda</a>
+  </div>
+</aside>
+<main class="maintenance-main">
+<div class="maintenance-page-heading"><p>MANTENIMIENTO / OPERACIONES</p><h1>Panel de mantenimiento</h1><p>Gestiona la atención al cliente y las operaciones de tienda.</p></div>
+<div id="estado" class="panel" role="status">Comprobando sesión y permisos…</div>
 <section class="panel" id="monederos-seccion" hidden>
   <h2>Monederos de clientes</h2>
   <p class="muted">Consulta el saldo de cada cliente y sus movimientos. Los ajustes son ficticios, exigen autorización en Render y siempre se registran en la bitácora.</p>

@@ -78,11 +78,12 @@ onAuthStateChanged(auth,async user=>{
  if(!user){location.replace('../index.html');return;}
  try{const perfil=await getDoc(doc(db,'usuarios',user.uid));rol=String(perfil.data()?.rol||'').trim().toLowerCase();if(!['admin','ventas','logistica','mantenimiento'].includes(rol)){mensaje('Acceso restringido a personal autorizado.');return;}
   mensaje('Sesión verificada · '+({admin:'Administrador',ventas:'Ventas',logistica:'Logística',mantenimiento:'Mantenimiento'}[rol]));
-  if(rol==='mantenimiento'){$('tickets-seccion').hidden=false;await cargarTickets();}
-  if(['admin','logistica'].includes(rol)){$('pedidos-seccion').hidden=false;await cargarPedidos();}
+  if(rol==='mantenimiento'){$('tickets-seccion').hidden=false;$('nav-tickets').hidden=false;await cargarTickets();}
+  if(['admin','logistica'].includes(rol)){$('pedidos-seccion').hidden=false;$('nav-pedidos').hidden=false;await cargarPedidos();}
   if(['admin','mantenimiento'].includes(rol)){
     $('monederos-seccion').hidden=false;
     $('promociones-seccion').hidden=false;$('impuestos-seccion').hidden=false;
+    $('nav-monederos').hidden=false;$('nav-promociones').hidden=false;$('nav-impuestos').hidden=false;
     await Promise.all([cargarMonederos(),cargarPromociones(),cargarImpuestos()]);
   }
   if(rol==='mantenimiento')$('volver-admin').hidden=true;
