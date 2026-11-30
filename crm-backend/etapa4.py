@@ -96,6 +96,7 @@ def construir_router_etapa4(db, permitir_roles):
     sesion = permitir_roles('cliente', 'ventas', 'logistica', 'admin')
     admin = permitir_roles('admin')
     mantenimiento = permitir_roles('mantenimiento')
+    gestionar_tienda = permitir_roles('admin', 'mantenimiento')
     logistica = permitir_roles('admin', 'logistica')
 
     def modo_demo():
@@ -446,11 +447,11 @@ def construir_router_etapa4(db, permitir_roles):
         return {'mensaje': 'Ticket actualizado'}
 
     @router.get('/admin/promociones')
-    def listar_promos(usuario=Depends(admin)):
+    def listar_promos(usuario=Depends(gestionar_tienda)):
         return [{'id': d.id, **(d.to_dict() or {})} for d in db.collection('promociones').stream()]
 
     @router.put('/admin/promociones/{codigo}')
-    def guardar_promocion(codigo: str, payload: PromoEntrada, usuario=Depends(admin)):
+    def guardar_promocion(codigo: str, payload: PromoEntrada, usuario=Depends(gestionar_tienda)):
         if codigo != payload.codigo: raise HTTPException(400, 'El código no coincide')
         if payload.tipo == 'porcentaje' and payload.valor > 100:
             raise HTTPException(400, 'Un porcentaje no puede exceder 100')
@@ -458,12 +459,12 @@ def construir_router_etapa4(db, permitir_roles):
         return {'mensaje': 'Promoción guardada'}
 
     @router.get('/admin/impuestos')
-    def leer_impuestos(usuario=Depends(admin)):
+    def leer_impuestos(usuario=Depends(gestionar_tienda)):
         snap = db.collection('impuestos_config').document('general').get()
         return snap.to_dict() if snap.exists else {'tasa_bps': 0, 'nota': 'Sin tasa configurada'}
 
     @router.put('/admin/impuestos')
-    def guardar_impuestos(payload: ImpuestoEntrada, usuario=Depends(admin)):
+    def guardar_impuestos(payload: ImpuestoEntrada, usuario=Depends(gestionar_tienda)):
         db.collection('impuestos_config').document('general').set(payload.model_dump())
         return {'mensaje': 'Configuración guardada'}
 
